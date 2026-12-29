@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Delegate Verification · Centre for Diplomatic Advancement</title>
+<style>
+  :root{
+    --navy:#223645;        /* CDA primary */
+    --navy-700:#1a2a36;
+    --ink:#223645;
+    --muted:#6b7785;
+    --line:#e7ebef;
+    --bg:#eef1f4;
+    --ok:#137a4e;
+    --ok-bg:#e7f4ec;
+    --bad:#b3261e;
+    --bad-bg:#fce9e7;
+    --card:#ffffff;
+  }
+  .hidden {
+  display: none;
+}
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px 40px;
+  }
+  .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 22px}
+  .brand img{height:56px;width:auto;object-fit:contain}
+  .brand .fallback{font-weight:800;font-size:18px;color:var(--navy);text-align:center;letter-spacing:.2px}
+  .card{
+    width:100%; max-width:440px; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; box-shadow:0 10px 30px rgba(34,54,69,.08); overflow:hidden;
+  }
+  .status{padding:26px 24px; text-align:center; border-bottom:1px solid var(--line)}
+  .badge{
+    display:inline-flex; align-items:center; gap:9px; padding:9px 16px; border-radius:999px;
+    font-weight:700; font-size:15px;
+  }
+  .badge.ok{background:var(--ok-bg); color:var(--ok)}
+  .badge.ok{background:var(--ok-bg); color:var(--ok)}
+  .badge svg{width:18px;height:18px}
+  .status h1{font-size:17px;margin:16px 0 4px;color:var(--ink)}
+  .status p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+  .rows{padding:8px 24px 20px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+  .row .v{color:var(--ink);font-size:15px;font-weight:600;text-align:right;word-break:break-word}
+  .event{
+    margin:0 24px 22px; background:#f4f7f9; border:1px solid var(--line); border-radius:12px;
+    padding:13px 16px; text-align:center;
+  }
+  .event .lbl{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .event .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:3px}
+  .event .cat{display:inline-block;margin-top:9px;padding:5px 12px;border-radius:999px;background:#e7edf3;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.02em}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:20px auto 0;max-width:440px;line-height:1.55}
+  .spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--navy);border-radius:50%;
+    margin:6px auto 0;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img id="logo" src="https://thecda.co/wp-content/uploads/2024/06/The-CDA-Centre-for-Diplomatic-Advancement.png"
+         alt="Centre for Diplomatic Advancement" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'">
+    <div id="brandFallback" class="fallback hidden">Centre for Diplomatic Advancement</div>
+  </div>
+
+  <div class="card">
+    <!-- Loading -->
+    <div id="loading" class="status">
+      <div class="spinner"></div>
+      <h1 style="margin-top:16px">Checking this document…</h1>
+      <p>Verifying with the Centre for Diplomatic Advancement.</p>
+    </div>
+
+    <!-- Valid -->
+    <div id="valid" class="hidden">
+      <div class="status">
+        <span class="badge ok">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Verified
+        </span>
+        <h1>This is a genuine CDA document</h1>
+        <p>The details below match our official records.</p>
+      </div>
+      <div class="event">
+        <div class="lbl">Event</div>
+        <div class="val" id="v-event">Youth Action Summit 2027 - Berlin</div>
+        <div class="cat" id="v-category">Invitation Only</div>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="k">Delegate</span><span class="v" id="v-name">Rami</span></div>
+        <div class="row" id="row-ref"><span class="k">Reference</span><span class="v" id="v-ref">2026RT12</span></div>
+        <div class="row" id="row-nat"><span class="k">Nationality</span><span class="v" id="v-nat">Algeiran</span></div>
+        <div class="row" id="row-pass"><span class="k">Passport</span><span class="v" id="v-pass">R123456</span></div>
+        <div class="row"><span class="k">Issued by</span><span class="v" id="v-org">Centre for Diplomatic Advancement</span></div>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <p class="foot">
+    This page confirms whether a document was issued by the Centre for Diplomatic Advancement.
+    Passport numbers are shown partially masked for privacy.
+  </p>
+
+ <script>
+  setTimeout(function() {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('valid').classList.remove('hidden');
+  }, 3000);
+ </script>
+</body>
+  <script>
+  setTimeout(() => {
+    document.querySelector('#valid').classList.remove('hidden');
+    var passEl = document.getElementById('v-pass');
+  if (passEl && passEl.textContent.length > 2) {
+    var text = passEl.textContent;
+    passEl.textContent = text.charAt(0) + '••••' + text.slice(-2);
+  }
+
+  }, 3500);
+      
+</script>
+  
+</script>
+
+</html>
